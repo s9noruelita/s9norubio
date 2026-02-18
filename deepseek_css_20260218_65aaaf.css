@@ -1,0 +1,96 @@
+/* Сброс отступов и настройка базовых цветов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основные переменные: чёрно-серая палитра */
+:root {
+    --bg-color: #000000;           /* Глубокий чёрный фон */
+    --text-color: #f5f5f7;         /* Почти белый, как в iOS */
+    --accent-gray: #8e8e93;        /* Серый акцент (цвет иконок iOS) */
+    --dock-bg: rgba(28, 28, 30, 0.7); /* Полупрозрачный серый для панели */
+    --glass-border: rgba(255, 255, 255, 0.1); /* Тонкая граница */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    /* Лёгкая текстура для глубины (опционально) */
+    background-image: radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.02) 0%, transparent 30%);
+}
+
+/* Основной контейнер занимает всю доступную высоту */
+.container {
+    width: 100%;
+    max-width: 390px;  /* Ширина как у iPhone меньших моделей */
+    height: 100vh;
+    max-height: 844px; /* Высота пропорционально iPhone */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+}
+
+/* Центральная надпись s9noru */
+.center-text {
+    font-size: clamp(2.5rem, 12vw, 5rem); /* Адаптивный размер */
+    font-weight: 600;                      /* Semibold как в iOS */
+    letter-spacing: -0.03em;                /* Немного уже межбуквенное расстояние */
+    color: var(--text-color);
+    text-shadow: 0 4px 20px rgba(255, 255, 255, 0.15); /* Лёгкое свечение */
+    background: linear-gradient(135deg, #ffffff 0%, #b0b0b0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;  /* Градиентный текст */
+    background-clip: text;
+    text-align: center;
+    transition: all 0.2s ease;
+    margin-bottom: 40px;
+}
+
+/* Лёгкая анимация при наведении (для десктопа) */
+.center-text:hover {
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+/* Декоративная панель внизу в стиле iOS Dock */
+.dock-bar {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 5px;
+    background-color: var(--dock-bg);
+    border-radius: 100px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Адаптация для очень маленьких экранов */
+@media (max-width: 380px) {
+    .center-text {
+        font-size: 3rem;
+    }
+    .dock-bar {
+        width: 120px;
+    }
+}
+
+/* Для экранов с большей высотой, сохраняем пропорции */
+@media (min-height: 900px) {
+    .center-text {
+        margin-bottom: 60px;
+    }
+}
